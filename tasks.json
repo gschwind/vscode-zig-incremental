@@ -1,0 +1,43 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "BUILD WATCH",
+            "type": "process",
+            "command": "zig",
+            "args":["build", "-fincremental", "--watch", "--color", "off", "--error-style", "verbose", "--multiline-errors", "none"],
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "zig-watcher",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "source": "zig watcher",
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error|note):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                },
+                "background": {
+                    "activeOnStart": false,
+                    "beginsPattern": "^install.*$",
+                    "endsPattern": "^Build Summary:.*$"
+                }
+            },
+            "group": {
+                "kind": "build"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                //"showReuseMessage": true,
+                //"clear": true
+            }
+        }
+    ]
+}
